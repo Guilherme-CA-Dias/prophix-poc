@@ -15,10 +15,6 @@ const navigation = [
     href: "/integrations",
   },
   {
-    title: "Knowledge",
-    href: "/knowledge",
-  },
-  {
     title: "General Ledger",
     href: "/general-ledger",
   }
