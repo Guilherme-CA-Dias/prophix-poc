@@ -1,6 +1,6 @@
 # Content Import Example
 
-This is an application showcasing how you can implement Importing Content and Files into a knowledge base using [Integration.app](https://integration.app). The app is built with Next.js/React.
+This is an application showcasing how you can import accounting and general ledger data from accounting integrations using [Integration.app](https://integration.app). The app is built with Next.js/React.
 
 [Demo](https://content-import-example.vercel.app/)
 
@@ -9,7 +9,6 @@ This is an application showcasing how you can implement Importing Content and Fi
 - Node.js 18+
 - Integration.app workspace credentials (Workspace Key and Secret). [Get credentials](https://console.integration.app/settings/workspace) from the workspace settings.
 - MongoDB connection string (We provide a docker-compose file to spin up a local MongoDB instance. See [Using mongodb via Docker](#using-mongodb-via-docker) for more details.)
-- AWS credentials (for S3)
 
 ## Project Structure
 
@@ -60,8 +59,6 @@ heyarchie-poc/
 ├── src/
 │   ├── app/                          # Next.js App Router
 │   │   ├── api/                      # API routes
-│   │   │   ├── documents/           # Document management APIs
-│   │   │   ├── inngest/             # Background job handling
 │   │   │   ├── integration-token/   # Integration authentication
 │   │   │   ├── integrations/        # Integration management
 │   │   │   ├── journal-entries/     # General ledger transactions API
@@ -71,14 +68,12 @@ heyarchie-poc/
 │   │   │   ├── components/          # Modular components for ledger functionality
 │   │   │   ├── hooks/               # Custom hooks for data management
 │   │   │   └── types.ts             # Shared TypeScript interfaces
-│   │   ├── integrations/            # Integrations management page
-│   │   └── knowledge/               # Knowledge base page
+│   │   └── integrations/            # Integrations management page
 │   ├── components/                   # Reusable UI components
 │   │   ├── ui/                      # Shadcn UI components
 │   │   ├── auth-test.tsx
 │   │   └── header.tsx
 │   ├── hooks/                       # Custom React hooks
-│   ├── inngest/                     # Background job client
 │   ├── lib/                         # Utility libraries
 │   ├── models/                      # MongoDB models
 │   └── types/                       # TypeScript type definitions
@@ -119,10 +114,7 @@ cp .env-sample .env
 
 ### 3. **Add your credentials to the `.env` file:**
 
-> Note: The following credentials are optional but enable additional features:
-
-- **AWS S3**: Enables file download and storage in S3
-- **Unstructured.io**: Enables text extraction from PDFs, Word documents, and other file formats
+Add your Integration.app workspace credentials and MongoDB connection string to the `.env` file.
 
 ### 4. **Add the Scenario to Your Workspace:**
 
@@ -163,7 +155,7 @@ docker-compose up
 You can now use the `MONGODB_URI` environment variable to connect to the database:
 
 ```env
-MONGODB_URI=mongodb://admin:password123@localhost:27017/knowledge
+MONGODB_URI=mongodb://admin:password123@localhost:27017/database
 ```
 
 ## Features
@@ -192,18 +184,6 @@ This modular approach provides:
 - View transaction line items and details
 - Search and filter functionality
 - Integration-specific transaction views
-
-### Document Management
-
-- Import documents from cloud storage (Google Drive, Dropbox, OneDrive, etc.)
-- Real-time document synchronization
-- Document search and filtering
-
-### Knowledge Base
-
-- Organize imported content into a searchable knowledge base
-- Integration-based content grouping
-- Document navigation and viewing
 
 ## Todos
 
